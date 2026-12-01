@@ -1,9 +1,14 @@
+<?php
+
+/** @var array $t */
+/** @var string $language */
+?>
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $title ?? 'HiHi' ?> · HiHi</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -13,12 +18,22 @@
         <a href="index.php">HiHi</a>
         <nav>
             <?php if (isset($_SESSION['user_id'])) { ?>
-                <a href="result.php">Ma HiHi</a>
-                <a href="logout.php">Se déconnecter</a>
+                <a href="result.php"><?= $t['nav_my_hihi'] ?></a>
+                <a href="logout.php"><?= $t['nav_logout'] ?></a>
             <?php } else { ?>
-                <a href="login.php">Se connecter</a>
-                <a href="signup.php">Créer un compte</a>
+                <a href="login.php"><?= $t['nav_login'] ?></a>
+                <a href="signup.php"><?= $t['nav_signup'] ?></a>
             <?php } ?>
         </nav>
+
+        <div class="languages">
+            <?php foreach (LANGUAGES as $lang) { ?>
+                <?php if ($lang === $language) { ?>
+                    <strong><?= strtoupper($lang) ?></strong>
+                <?php } else { ?>
+                    <a href="change-language.php?lang=<?= $lang ?>"><?= strtoupper($lang) ?></a>
+                <?php } ?>
+            <?php } ?>
+        </div>
     </header>
     <main>

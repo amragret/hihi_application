@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'nav_my_hihi' => 'Ma HiHi',
+    'nav_logout' => 'Se déconnecter',
+    'nav_login' => 'Se connecter',
+    'nav_signup' => 'Créer un compte',
+    'footer_text' => 'Projet HiHi · HEIG-VD',
+
+
+    'home_title' => 'Accueil',
+    'home_heading' => 'Quelle HiHi vit en toi ?',
+    'home_intro' => 'Réponds à 9 questions pour découvrir ta HiHi.',
+    'home_cta' => 'Faire le test',
+
+
+    'label_pseudo' => 'Pseudo',
+    'label_email' => 'E-mail',
+    'label_password' => 'Mot de passe',
+
+
+    'signup_title' => 'Créer un compte',
+    'signup_button' => 'Créer mon compte',
+    'signup_have_account' => 'Déjà un compte ?',
+    'error_pseudo_length' => 'Le pseudo doit contenir entre 2 et 50 caractères.',
+    'error_email_invalid' => 'Un e-mail valide est requis.',
+    'error_password_length' => 'Le mot de passe doit contenir au moins 8 caractères.',
+    'error_already_used' => 'Ce pseudo ou cet e-mail est déjà utilisé.',
+    'error_database' => 'Erreur lors de l\'interaction avec la base de données : ',
+    'error_generic' => 'Une erreur est survenue.',
+
+
+    'login_no_account' => 'Pas encore de compte ?',
+    'error_fill_all' => 'Merci de remplir tous les champs.',
+    'error_wrong_credentials' => 'E-mail ou mot de passe incorrect.',
+];

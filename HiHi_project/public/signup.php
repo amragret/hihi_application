@@ -1,5 +1,8 @@
 <?php
 session_start();
+require_once '../src/i18n/i18n.php';
+/** @var array $t */
+
 require_once '../src/UserManager.php';
 
 $errors = [];
@@ -12,15 +15,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
     if (empty($pseudo) || strlen($pseudo) < 2 || strlen($pseudo) > 50) {
-        $errors[] = "Le pseudo doit contenir entre 2 et 50 caractères.";
+        $errors[] = $t['error_pseudo_length'];
     }
 
     if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "Un e-mail valide est requis.";
+        $errors[] = $t['error_email_invalid'];
     }
 
     if (empty($password) || strlen($password) < 8) {
-        $errors[] = "Le mot de passe doit contenir au moins 8 caractères.";
+        $errors[] = $t['error_password_length'];
     }
 
 
@@ -37,19 +40,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             exit();
         } catch (PDOException $e) {
             if ($e->getCode() === "23000") {
-                $errors[] = "Ce pseudo ou cet e-mail est déjà utilisé.";
+                $errors[] = $t['error_already_used'];
             } else {
-                $errors[] = "Une erreur est survenue";
+                $errors[] = $t['error_generic'];
             }
         }
     }
 }
 
-$title = 'Créer un compte';
+$title = $t['signup_title'];
 require 'includes/header.php';
 ?>
 
-<h1>Créer un compte</h1>
+<h1><?= $t['signup_title'] ?></h1>
 
 <?php if (!empty($errors)) { ?>
     <ul class="errors">
@@ -60,20 +63,20 @@ require 'includes/header.php';
 <?php } ?>
 
 <form action="signup.php" method="POST">
-    <label for="pseudo">Pseudo</label>
+    <label for="pseudo"><?= $t['label_pseudo'] ?></label>
     <input type="text" id="pseudo" name="pseudo"
         value="<?= htmlspecialchars($pseudo ?? '') ?>" required minlength="2" maxlength="50">
 
-    <label for="email">E-mail</label>
+    <label for="email"><?= $t['label_email'] ?></label>
     <input type="email" id="email" name="email"
         value="<?= htmlspecialchars($email ?? '') ?>" required>
 
-    <label for="password">Mot de passe</label>
+    <label for="password"><?= $t['label_password'] ?></label>
     <input type="password" id="password" name="password" required minlength="8">
 
-    <button type="submit">Créer mon compte</button>
+    <button type="submit"><?= $t['signup_button'] ?></button>
 </form>
 
-<p>Déjà un compte ? <a href="login.php">Se connecter</a></p>
+<p><?= $t['signup_have_account'] ?> <a href="login.php"><?= $t['nav_login'] ?></a></p>
 
 <?php require 'includes/footer.php'; ?>

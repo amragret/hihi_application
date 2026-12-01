@@ -1,5 +1,8 @@
 <?php
 session_start();
+require_once '../src/i18n/i18n.php';
+/** @var array $t */
+
 require_once '../src/UserManager.php';
 
 $errors = [];
@@ -11,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
     if (empty($email) || empty($password)) {
-        $errors[] = "Merci de remplir tous les champs.";
+        $errors[] = $t['error_fill_all'];
     }
 
     if (empty($errors)) {
@@ -28,16 +31,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
             exit();
         } else {
-            $errors[] = "E-mail ou mot de passe incorrect.";
+            $errors[] = $t['error_wrong_credentials'];
         }
     }
 }
 
-$title = 'Se connecter';
+$title = $t['nav_login'];
 require 'includes/header.php';
 ?>
 
-<h1>Se connecter</h1>
+<h1><?= $t['nav_login'] ?></h1>
 
 <?php if (!empty($errors)) { ?>
     <ul class="errors">
@@ -48,16 +51,16 @@ require 'includes/header.php';
 <?php } ?>
 
 <form action="login.php" method="POST">
-    <label for="email">E-mail</label>
+    <label for="email"><?= $t['label_email'] ?></label>
     <input type="email" id="email" name="email"
         value="<?= htmlspecialchars($email ?? '') ?>" required>
 
-    <label for="password">Mot de passe</label>
+    <label for="password"><?= $t['label_password'] ?></label>
     <input type="password" id="password" name="password" required>
 
-    <button type="submit">Se connecter</button>
+    <button type="submit"><?= $t['nav_login'] ?></button>
 </form>
 
-<p>Pas encore de compte ? <a href="signup.php">Créer un compte</a></p>
+<p><?= $t['login_no_account'] ?> <a href="signup.php"><?= $t['nav_signup'] ?></a></p>
 
 <?php require 'includes/footer.php'; ?>
