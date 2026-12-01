@@ -1,11 +1,14 @@
 <?php
 session_start();
-$title = 'Accueil';
+require_once '../src/i18n/i18n.php';
+/** @var array $t */
+
+$title = $t['home_title'];
 require 'includes/header.php';
 ?>
 
-<h1>Quelle HiHi vit en toi ?</h1>
-<p>Réponds à 9 questions pour découvrir ta HiHi.</p>
-<a href="signup.php">Faire le test</a>
+<h1><?= $t['home_heading'] ?></h1>
+<p><?= $t['home_intro'] ?></p>
+<a href="signup.php"><?= $t['home_cta'] ?></a>
 
 <?php require 'includes/footer.php'; ?>

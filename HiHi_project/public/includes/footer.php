@@ -1,6 +1,9 @@
+<?php
+
+/** @var array $t */ ?>
 </main>
 <footer>
-    <p>Projet HiHi · HEIG-VD</p>
+    <p><?= $t['footer_text'] ?></p>
 </footer>
 </body>
 
