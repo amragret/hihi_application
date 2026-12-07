@@ -33,4 +33,10 @@ return [
     'login_no_account' => 'Pas encore de compte ?',
     'error_fill_all' => 'Merci de remplir tous les champs.',
     'error_wrong_credentials' => 'E-mail ou mot de passe incorrect.',
+
+    'test_title' => 'Le test',
+    'test_question' => 'Question',
+    'test_intro'    => 'Réponds aux questions suivantes pour découvrir quelle HiHi vit en toi.',
+    'test_submit'   => 'Voir mon résultat',
+    'test_finished' => 'Test terminé !',
 ];

@@ -33,4 +33,9 @@ return [
     'login_no_account' => 'No account yet?',
     'error_fill_all' => 'Please fill in all fields.',
     'error_wrong_credentials' => 'Incorrect email or password.',
+
+    'test_title' => 'The test',
+    'test_question' => 'Question',
+    'test_intro'    => 'Answer the following questions to find out which HiHi lives in you.',
+    'test_finished' => 'Test completed!',
 ];
