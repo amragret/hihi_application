@@ -1,0 +1,62 @@
+.matrix {
+	position: relative;
+	width: 300px;
+	height: 300px;
+	border: 2px solid #333;
+	cursor: crosshair;
+}
+
+.matrix::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 0;
+	bottom: 0;
+	border-left: 1px solid #999;
+}
+
+.matrix::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 0;
+	right: 0;
+	border-top: 1px solid #999;
+}
+
+.label {
+	position: absolute;
+	font-size: 0.8rem;
+	pointer-events: none;
+}
+.label-top {
+	top: 4px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+.label-bottom {
+	bottom: 4px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+.label-left {
+	left: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+.label-right {
+	right: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.dot {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #c00;
+	transform: translate(-50%, -50%);
+	display: none;
+	pointer-events: none;
+}

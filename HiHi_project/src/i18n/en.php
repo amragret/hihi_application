@@ -38,4 +38,11 @@ return [
     'test_question' => 'Question',
     'test_intro'    => 'Answer the following questions to find out which HiHi lives in you.',
     'test_finished' => 'Test completed!',
+
+    'matrix_hint'     => 'Click anywhere on the matrix to place yourself.',
+    'matrix_order'    => 'Order',
+    'matrix_chaos'    => 'Chaos',
+    'matrix_gay'      => 'Gay',
+    'matrix_straight' => 'Straight',
+    'matrix_submit'   => 'Confirm',
 ];

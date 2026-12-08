@@ -10,35 +10,57 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
+// Numéro (ordre) de la question affichée en matrice
+$matrixOrder = 9;
+
 $questionManager = new QuestionManager();
 $questions = $questionManager->findAll($language);
 
-// Réponses déjà données : [id_question => id_choix]
-$answers = $_SESSION['test_answers'] ?? [];
+$userId = $_SESSION['user_id'];
+$answers = $_SESSION['test_answers'][$userId] ?? [];
 
-// Un choix a été cliqué : on l'enregistre
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $questionId = (int) ($_POST['question_id'] ?? 0);
     $choiceId = (int) ($_POST['choice_id'] ?? 0);
 
-    // Vérifie que ce choix appartient bien à cette question
+    $quadrant = null;
+    $x = $_POST['matrix_x'] ?? '';
+    $y = $_POST['matrix_y'] ?? '';
+
+    if ($x !== '' && $y !== '') {
+        $x = (int) $x;
+        $y = (int) $y;
+
+        if ($y < 50) {
+            $quadrant = 1;
+        } else {
+            $quadrant = 3;
+        }
+
+        if ($x >= 50) {
+            $quadrant = $quadrant + 1;
+        }
+    }
+
     foreach ($questions as $question) {
         if ((int) $question['id_question'] === $questionId) {
             foreach ($question['choices'] as $choice) {
-                if ((int) $choice['id_choix'] === $choiceId) {
-                    $answers[$questionId] = $choiceId;
+                $isClickedChoice = (int) $choice['id_choix'] === $choiceId;
+                $isMatrixChoice = $quadrant !== null && (int) $choice['ordre'] === $quadrant;
+
+                if ($isClickedChoice || $isMatrixChoice) {
+                    $answers[$questionId] = (int) $choice['id_choix'];
                 }
             }
         }
     }
 
-    $_SESSION['test_answers'] = $answers;
+    $_SESSION['test_answers'][$userId] = $answers;
 
     header('Location: test.php');
     exit();
 }
 
-// Cherche la première question sans réponse
 $currentQuestion = null;
 foreach ($questions as $question) {
     if (!isset($answers[$question['id_question']])) {
@@ -62,16 +84,38 @@ require 'includes/header.php';
 
         <h2><?= htmlspecialchars($currentQuestion['text']) ?></h2>
 
-        <?php foreach ($currentQuestion['choices'] as $choice) { ?>
-            <button type="submit" name="choice_id" value="<?= $choice['id_choix'] ?>">
-                <?= htmlspecialchars($choice['text']) ?>
-            </button>
+        <?php if ((int) $currentQuestion['ordre'] === $matrixOrder) { ?>
+
+            <p><?= $t['matrix_hint'] ?></p>
+
+            <div class="matrix" id="matrix">
+                <span class="label label-top"><?= $t['matrix_order'] ?></span>
+                <span class="label label-bottom"><?= $t['matrix_chaos'] ?></span>
+                <span class="label label-left"><?= $t['matrix_gay'] ?></span>
+                <span class="label label-right"><?= $t['matrix_straight'] ?></span>
+                <div class="dot" id="dot"></div>
+            </div>
+
+            <input type="hidden" name="matrix_x" id="matrix_x">
+            <input type="hidden" name="matrix_y" id="matrix_y">
+
+            <button type="submit" id="matrix_submit" disabled><?= $t['matrix_submit'] ?></button>
+
+            <script src="js/matrix.js"></script>
+
+        <?php } else { ?>
+
+            <?php foreach ($currentQuestion['choices'] as $choice) { ?>
+                <button type="submit" name="choice_id" value="<?= $choice['id_choix'] ?>">
+                    <?= htmlspecialchars($choice['text']) ?>
+                </button>
+            <?php } ?>
+
         <?php } ?>
     </form>
 
 <?php } else { ?>
 
-    <!-- Provisoire : à l'étape 3, on calculera la HiHi ici -->
     <p><?= $t['test_finished'] ?></p>
     <?php var_dump($answers); ?>
 

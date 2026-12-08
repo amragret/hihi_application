@@ -39,4 +39,11 @@ return [
     'test_intro'    => 'Réponds aux questions suivantes pour découvrir quelle HiHi vit en toi.',
     'test_submit'   => 'Voir mon résultat',
     'test_finished' => 'Test terminé !',
+
+    'matrix_hint'     => 'Clique où tu veux dans la matrice pour te placer.',
+    'matrix_order'    => 'Ordre',
+    'matrix_chaos'    => 'Chaos',
+    'matrix_gay'      => 'Gay',
+    'matrix_straight' => 'Hétéro',
+    'matrix_submit'   => 'Valider',
 ];
