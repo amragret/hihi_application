@@ -1,12 +1,25 @@
 <?php
-session_start();
+require_once '../src/auth.php';
+requireLogin();
+
 require_once '../src/i18n/i18n.php';
 require_once '../src/QuestionManager.php';
+require_once '../src/UserManager.php';
 /** @var array $t */
 /** @var string $language */
 
-if (!isset($_SESSION['user_id'])) {
-    header('Location: login.php');
+// Autorisation : le test ne peut être fait qu'une seule fois
+$userManager = new UserManager();
+$currentUser = $userManager->findById($_SESSION['user_id']);
+
+if ($currentUser === null) {
+    // Le compte n'existe plus en base : on ferme la session
+    header('Location: logout.php');
+    exit();
+}
+
+if ($currentUser->hasTakenTest()) {
+    header('Location: result.php');
     exit();
 }
 

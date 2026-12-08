@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once '../src/auth.php';
+requireGuest();
 require_once '../src/i18n/i18n.php';
 /** @var array $t */
 
@@ -35,7 +36,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $newId = $manager->add($user);
 
 
+            session_regenerate_id(true);
             $_SESSION['user_id'] = $newId;
+            $_SESSION['role'] = ROLE_USER;
             header("Location: test.php");
             exit();
         } catch (PDOException $e) {

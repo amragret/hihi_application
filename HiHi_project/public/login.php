@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once '../src/auth.php';
+requireGuest();
+
 require_once '../src/i18n/i18n.php';
 /** @var array $t */
 
@@ -22,7 +24,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $user = $manager->findByEmail($email);
 
         if ($user !== null && password_verify($password, $user->getPassword())) {
+            session_regenerate_id(true);
+
             $_SESSION['user_id'] = $user->getId();
+            $_SESSION['role'] = $user->getRoleId();
 
             if ($user->hasTakenTest()) {
                 header("Location: result.php");

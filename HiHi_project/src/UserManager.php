@@ -90,4 +90,25 @@ class UserManager {
 
         $stmt->execute();
     }
+
+    public function findAll(): array {
+        $sql = "SELECT * FROM utilisateur ORDER BY pseudo";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+
+        $users = [];
+
+        while ($data = $stmt->fetch()) {
+            $users[] = new User(
+                $data['pseudo'],
+                $data['email'],
+                $data['mot_de_passe'],
+                $data['id_utilisateur'],
+                $data['id_role'],
+                $data['id_hihi']
+            );
+        }
+
+        return $users;
+    }
 }

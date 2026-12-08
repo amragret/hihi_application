@@ -19,6 +19,9 @@
         <nav>
             <?php if (isset($_SESSION['user_id'])) { ?>
                 <a href="result.php"><?= $t['nav_my_hihi'] ?></a>
+                <?php if (isAdmin()) { ?>
+                    <a href="admin.php"><?= $t['nav_admin'] ?></a>
+                <?php } ?>
                 <a href="logout.php"><?= $t['nav_logout'] ?></a>
             <?php } else { ?>
                 <a href="login.php"><?= $t['nav_login'] ?></a>
