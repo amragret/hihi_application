@@ -30,7 +30,7 @@ class QuestionManager {
     }
 
     private function findChoices(int $questionId, string $choiceColumn): array {
-        $sql = "SELECT id_choix, $choiceColumn AS text
+        $sql = "SELECT id_choix, ordre, $choiceColumn AS text
                 FROM choix
                 WHERE id_question = :id
                 ORDER BY ordre";
