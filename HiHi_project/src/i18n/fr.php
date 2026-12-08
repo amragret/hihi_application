@@ -46,4 +46,15 @@ return [
     'matrix_gay'      => 'Gay',
     'matrix_straight' => 'Hétéro',
     'matrix_submit'   => 'Valider',
+
+    'nav_admin' => 'Administration',
+    'admin_title' => 'Liste des utilisateurs',
+    'admin_role' => 'Rôle',
+    'admin_test_done' => 'Test fait',
+    'role_admin' => 'Administrateur',
+    'role_user' => 'Utilisateur',
+    'yes' => 'Oui',
+    'no' => 'Non',
+
+
 ];

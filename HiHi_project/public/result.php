@@ -1,22 +1,23 @@
 <?php
-session_start();
+require_once '../src/auth.php';
+requireLogin();
+
 require_once '../src/i18n/i18n.php';
+require_once '../src/UserManager.php';
 /** @var array $t */
 
+// Autorisation : pas de résultat sans avoir fait le test
+$userManager = new UserManager();
+$currentUser = $userManager->findById($_SESSION['user_id']);
 
-?>
+if ($currentUser === null) {
+    header('Location: logout.php');
+    exit();
+}
 
-<!DOCTYPE html>
-<html lang="en">
+if (!$currentUser->hasTakenTest()) {
+    header('Location: test.php');
+    exit();
+}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-
-<body>
-
-</body>
-
-</html>
+var_dump($_SESSION);

@@ -45,4 +45,13 @@ return [
     'matrix_gay'      => 'Gay',
     'matrix_straight' => 'Straight',
     'matrix_submit'   => 'Confirm',
+
+    'nav_admin' => 'Admin',
+    'admin_title' => 'User list',
+    'admin_role' => 'Role',
+    'admin_test_done' => 'Test taken',
+    'role_admin' => 'Administrator',
+    'role_user' => 'User',
+    'yes' => 'Yes',
+    'no' => 'No',
 ];
