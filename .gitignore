@@ -14,5 +14,5 @@ Thumbs.db
 [Dd]esktop.ini
 
 # config db and db email
-src/config/database.ini
-src/config/mail.ini
+HiHi_project/src/config/database.ini
+HiHi_project/src/config/mail.ini
