@@ -1,9 +1,9 @@
 <?php
-require_once '../src/auth.php';
+require_once __DIR__ . '/../src/autoloader.php';
+require_once __DIR__ . '/../src/auth.php';
 requireLogin();
 
-require_once '../src/i18n/i18n.php';
-require_once '../src/UserManager.php';
+require_once __DIR__ . '/../src/i18n/i18n.php';
 /** @var array $t */
 
 // Autorisation : pas de résultat sans avoir fait le test

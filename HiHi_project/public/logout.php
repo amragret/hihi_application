@@ -1,5 +1,6 @@
 <?php
-require_once '../src/auth.php';
+require_once __DIR__ . '/../src/autoloader.php';
+require_once __DIR__ . '/../src/auth.php';
 
 
 $_SESSION = [];
