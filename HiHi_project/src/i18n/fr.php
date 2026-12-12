@@ -56,5 +56,15 @@ return [
     'yes' => 'Oui',
     'no' => 'Non',
 
+    'email_welcome_subject' => 'Bienvenue sur HiHi, %s 🌙',
+    'email_welcome_hello' => 'Bonjour %s,',
+    'email_welcome_intro' => 'Bienvenue sur HiHi !',
+    'email_welcome_story_1' => 'Il y a très longtemps, bien avant nous, il y avait MOTHER. Née de la Lune, elle veillait en silence sur la vie qui grandissait sur Terre…',
+    'email_welcome_story_2' => 'Mais un jour, quelque chose s\'est brisé, et de ses fragments sont nées quatre HiHi.',
+    'email_welcome_question' => 'Aujourd\'hui, l\'une d\'elles vit en toi. Laquelle ?',
+    'email_welcome_button' => 'Faire le test',
+    'email_welcome_goodbye' => 'À très vite,',
+    'email_welcome_team' => 'L\'équipe HiHi',
+
 
 ];

@@ -54,4 +54,14 @@ return [
     'role_user' => 'User',
     'yes' => 'Yes',
     'no' => 'No',
+
+    'email_welcome_subject' => 'Welcome to HiHi, %s 🌙',
+    'email_welcome_hello' => 'Hi %s,',
+    'email_welcome_intro' => 'Welcome to HiHi!',
+    'email_welcome_story_1' => 'Long ago, long before us, there was MOTHER. Born of the Moon, she silently watched over the life growing on Earth…',
+    'email_welcome_story_2' => 'But one day, something broke. And from what remained of her, four HiHi were born.',
+    'email_welcome_question' => 'Today, one of them lives within you. Which one?',
+    'email_welcome_button' => 'Take the test',
+    'email_welcome_goodbye' => 'See you soon,',
+    'email_welcome_team' => 'The HiHi team',
 ];
