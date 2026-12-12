@@ -1,11 +1,10 @@
 <?php
+require_once __DIR__ . '/../src/autoloader.php';
 require_once '../src/auth.php';
 requireGuest();
 
 require_once '../src/i18n/i18n.php';
 /** @var array $t */
-
-require_once '../src/UserManager.php';
 
 $errors = [];
 

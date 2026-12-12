@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../src/autoloader.php';
 require_once '../src/auth.php';
 require_once '../src/i18n/i18n.php';
 /** @var array $t */
