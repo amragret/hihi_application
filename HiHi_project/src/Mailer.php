@@ -9,6 +9,10 @@ class Mailer {
     private array $config;
 
     public function __construct() {
+        if (!file_exists(self::CONFIGURATION_FILE)) {
+            throw new Exception("Fichier de configuration introuvable : " . self::CONFIGURATION_FILE);
+        }
+
         $config = parse_ini_file(self::CONFIGURATION_FILE);
 
         if ($config === false) {
@@ -52,5 +56,42 @@ class Mailer {
             error_log("Erreur d'envoi d'e-mail : " . $mail->ErrorInfo);
             return false;
         }
+    }
+
+    public function sendWelcomeEmail(string $toEmail, string $pseudo, array $t): bool {
+        $testUrl = $this->config['site_url'] . '/test.php';
+        $safePseudo = htmlspecialchars($pseudo);
+
+        $subject = sprintf($t['email_welcome_subject'], $pseudo);
+
+        $story1 = str_replace('MOTHER', '<strong>MOTHER</strong>', $t['email_welcome_story_1']);
+
+        $htmlBody = '
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #222; line-height: 1.6;">
+                <p>' . sprintf($t['email_welcome_hello'], $safePseudo) . '</p>
+                <p>' . $t['email_welcome_intro'] . '</p>
+                <p>' . $story1 . '</p>
+                <p>' . $t['email_welcome_story_2'] . '</p>
+                <p><em>' . $t['email_welcome_question'] . '</em></p>
+                <p>
+                    <a href="' . $testUrl . '"
+                       style="display: inline-block; padding: 12px 24px; background: #222; color: #fff; text-decoration: none; border-radius: 6px;">
+                        ' . $t['email_welcome_button'] . '
+                    </a>
+                </p>
+                <p>' . $t['email_welcome_goodbye'] . '<br>' . $t['email_welcome_team'] . '</p>
+            </div>';
+
+        $textBody =
+            sprintf($t['email_welcome_hello'], $pseudo) . "\n\n" .
+            $t['email_welcome_intro'] . "\n\n" .
+            $t['email_welcome_story_1'] . "\n\n" .
+            $t['email_welcome_story_2'] . "\n\n" .
+            $t['email_welcome_question'] . "\n\n" .
+            $t['email_welcome_button'] . ' : ' . $testUrl . "\n\n" .
+            $t['email_welcome_goodbye'] . "\n" .
+            $t['email_welcome_team'];
+
+        return $this->send($toEmail, $pseudo, $subject, $htmlBody, $textBody);
     }
 }

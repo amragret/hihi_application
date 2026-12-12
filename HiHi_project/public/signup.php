@@ -34,6 +34,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $manager = new UserManager();
             $newId = $manager->add($user);
 
+            try {
+                $mailer = new Mailer();
+                $mailer->sendWelcomeEmail($email, $pseudo, $t);
+            } catch (Exception $e) {
+                error_log("E-mail de bienvenue non envoyé : " . $e->getMessage());
+            }
 
             session_regenerate_id(true);
             $_SESSION['user_id'] = $newId;
