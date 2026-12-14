@@ -10,6 +10,11 @@ require 'includes/header.php';
 
 <h1><?= $t['home_heading'] ?></h1>
 <p><?= $t['home_intro'] ?></p>
-<a href="signup.php"><?= $t['home_cta'] ?></a>
+
+<?php if (isLoggedIn()) { ?>
+    <a href="test.php"><?= $t['home_cta_test'] ?></a>
+<?php } else { ?>
+    <a href="signup.php"><?= $t['home_cta'] ?></a>
+<?php } ?>
 
 <?php require 'includes/footer.php'; ?>

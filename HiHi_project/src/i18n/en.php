@@ -12,6 +12,7 @@ return [
     'home_heading' => 'Which HiHi lives within you?',
     'home_intro' => 'Answer 9 questions to discover your HiHi.',
     'home_cta' => 'Take the test',
+    'home_cta_test' => 'Discover my HiHi',
 
 
     'label_pseudo' => 'Username',
