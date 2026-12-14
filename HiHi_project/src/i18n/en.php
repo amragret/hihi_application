@@ -12,6 +12,7 @@ return [
     'home_heading' => 'Which HiHi lives within you?',
     'home_intro' => 'Answer 9 questions to discover your HiHi.',
     'home_cta' => 'Take the test',
+    'home_cta_test' => 'Discover my HiHi',
 
 
     'label_pseudo' => 'Username',
@@ -64,4 +65,7 @@ return [
     'email_welcome_button' => 'Take the test',
     'email_welcome_goodbye' => 'See you soon,',
     'email_welcome_team' => 'The HiHi team',
+
+    'tie_title' => 'Several HiHi seem drawn to you…',
+    'tie_hint'  => 'Choose the number that speaks to you the most.',
 ];

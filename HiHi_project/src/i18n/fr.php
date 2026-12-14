@@ -12,6 +12,7 @@ return [
     'home_heading' => 'Quelle HiHi vit en toi ?',
     'home_intro' => 'Réponds à 9 questions pour découvrir ta HiHi.',
     'home_cta' => 'Faire le test',
+    'home_cta_test' => 'Découvrir ma HiHi',
 
 
     'label_pseudo' => 'Pseudo',
@@ -66,5 +67,6 @@ return [
     'email_welcome_goodbye' => 'À très vite,',
     'email_welcome_team' => 'L\'équipe HiHi',
 
-
+    'tie_title' => 'Plusieurs HiHi semblent attirées par vous…',
+    'tie_hint'  => 'Choisissez le chiffre qui vous parle le plus.',
 ];
