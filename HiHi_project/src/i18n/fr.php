@@ -66,5 +66,6 @@ return [
     'email_welcome_goodbye' => 'À très vite,',
     'email_welcome_team' => 'L\'équipe HiHi',
 
-
+    'tie_title' => 'Plusieurs HiHi semblent attirées par vous…',
+    'tie_hint'  => 'Choisissez le chiffre qui vous parle le plus.',
 ];
