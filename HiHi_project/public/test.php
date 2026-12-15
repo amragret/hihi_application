@@ -8,11 +8,12 @@ require_once __DIR__ . '/../src/i18n/i18n.php';
 /** @var array $t */
 /** @var string $language */
 
-
+// Autorisation : le test ne peut être fait qu'une seule fois
 $userManager = new UserManager();
 $currentUser = $userManager->findById($_SESSION['user_id']);
 
 if ($currentUser === null) {
+    // Le compte n'existe plus en base : on ferme la session
     header('Location: logout.php');
     exit();
 }
@@ -22,41 +23,51 @@ if ($currentUser->hasTakenTest()) {
     exit();
 }
 
+// Numéro (ordre) de la question affichée en matrice
 $matrixOrder = 9;
 
 $questionManager = new QuestionManager();
 $questions = $questionManager->findAll($language);
 
-$hihiManager = new HihiManager();
-
 $userId = $_SESSION['user_id'];
 $answers = $_SESSION['test_answers'][$userId] ?? [];
-$tiedHihiIds = $_SESSION['test_tie'][$userId] ?? [];
 
+// Test terminé : calcul du résultat
+$tieNumbers = [];
+$isFinished = count($answers) === count($questions);
 
-function finishTest(UserManager $userManager, int $userId, int $hihiId): void {
-    $userManager->saveHihi($userId, $hihiId);
+if ($isFinished) {
+    $hihiManager = new HihiManager();
+    $scores = $hihiManager->computeScores($answers);
+    $leaders = $hihiManager->findLeaders($scores);
 
-    unset($_SESSION['test_answers'][$userId]);
-    unset($_SESSION['test_tie'][$userId]);
+    $chosenHihiId = null;
 
-    header('Location: result.php');
-    exit();
-}
+    if (count($leaders) === 1) {
+        // Une seule gagnante : attribution directe
+        $chosenHihiId = $leaders[0];
+    } elseif (isset($_POST['tie_hihi_id'])) {
+        // Égalité : la HiHi choisie doit faire partie des ex-aequo
+        $tieHihiId = (int) $_POST['tie_hihi_id'];
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
-    if (isset($_POST['tie_hihi_id'])) {
-        $chosenHihiId = (int) $_POST['tie_hihi_id'];
-
-        if (in_array($chosenHihiId, $tiedHihiIds, true)) {
-            finishTest($userManager, $userId, $chosenHihiId);
+        if (in_array($tieHihiId, $leaders, true)) {
+            $chosenHihiId = $tieHihiId;
         }
+    }
 
-        header('Location: test.php');
+    if ($chosenHihiId !== null) {
+        $userManager->saveHihi($userId, $chosenHihiId);
+        unset($_SESSION['test_answers'][$userId]);
+
+        header('Location: result.php');
         exit();
     }
 
+    // Toujours là = égalité : on prépare les chiffres à afficher
+    $tieNumbers = $hihiManager->findNumbers($leaders);
+}
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $questionId = (int) ($_POST['question_id'] ?? 0);
     $choiceId = (int) ($_POST['choice_id'] ?? 0);
 
@@ -94,17 +105,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $_SESSION['test_answers'][$userId] = $answers;
 
-    if (count($answers) === count($questions)) {
-        $scores = $hihiManager->computeScores($answers);
-        $leaders = $hihiManager->findLeaders($scores);
-
-        if (count($leaders) === 1) {
-            finishTest($userManager, $userId, $leaders[0]);
-        }
-
-        $_SESSION['test_tie'][$userId] = $leaders;
-    }
-
     header('Location: test.php');
     exit();
 }
@@ -123,22 +123,7 @@ require 'includes/header.php';
 
 <h1><?= $t['test_title'] ?></h1>
 
-<?php if (!empty($tiedHihiIds)) { ?>
-
-    <?php $numbers = $hihiManager->findNumbers($tiedHihiIds); ?>
-
-    <h2><?= $t['tie_title'] ?></h2>
-    <p><?= $t['tie_hint'] ?></p>
-
-    <form method="post" action="test.php">
-        <?php foreach ($numbers as $hihi) { ?>
-            <button type="submit" name="tie_hihi_id" value="<?= $hihi['id_hihi'] ?>" class="tie-number">
-                <?= $hihi['chiffre'] ?>
-            </button>
-        <?php } ?>
-    </form>
-
-<?php } elseif ($currentQuestion !== null) { ?>
+<?php if ($currentQuestion !== null) { ?>
 
     <p><?= $t['test_question'] ?> <?= $currentQuestion['ordre'] ?> / <?= count($questions) ?></p>
 
@@ -174,6 +159,19 @@ require 'includes/header.php';
                 </button>
             <?php } ?>
 
+        <?php } ?>
+    </form>
+
+<?php } else { ?>
+
+    <h2><?= $t['tie_title'] ?></h2>
+    <p><?= $t['tie_hint'] ?></p>
+
+    <form method="post" action="test.php">
+        <?php foreach ($tieNumbers as $number) { ?>
+            <button type="submit" name="tie_hihi_id" value="<?= $number['id_hihi'] ?>">
+                <?= $number['chiffre'] ?>
+            </button>
         <?php } ?>
     </form>
 
