@@ -77,15 +77,30 @@ class UserManager {
     }
 
     public function saveHihi(int $userId, int $hihiId): void {
+        $codePartage = bin2hex(random_bytes(8));
+
         $sql = "UPDATE utilisateur
-                SET id_hihi = :hihi_id, date_attribution = NOW()
+                SET id_hihi = :hihi_id,
+                    date_attribution = NOW(),
+                    code_partage = :code_partage
                 WHERE id_utilisateur = :user_id";
 
         $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindValue(':hihi_id', $hihiId);
+        $stmt->bindValue(':code_partage', $codePartage);
         $stmt->bindValue(':user_id', $userId);
 
+        $stmt->execute();
+    }
+
+    public function markRevelationSeen(int $userId): void {
+        $sql = "UPDATE utilisateur
+                SET revelation_vue = 1
+                WHERE id_utilisateur = :user_id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':user_id', $userId);
         $stmt->execute();
     }
 
