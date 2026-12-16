@@ -7,6 +7,10 @@ class User {
     private string $password;
     private int $roleId;
     private ?int $hihiId;
+    private ?string $dateInscription;
+    private ?string $dateAttribution;
+    private ?string $codePartage;
+    private bool $revelationVue;
 
     public function __construct(
         string $pseudo,
@@ -14,7 +18,11 @@ class User {
         string $password,
         ?int $id = null,
         int $roleId = 1,
-        ?int $hihiId = null
+        ?int $hihiId = null,
+        ?string $dateInscription = null,
+        ?string $dateAttribution = null,
+        ?string $codePartage = null,
+        bool $revelationVue = false
     ) {
         $this->pseudo = $pseudo;
         $this->email = $email;
@@ -22,6 +30,10 @@ class User {
         $this->id = $id;
         $this->roleId = $roleId;
         $this->hihiId = $hihiId;
+        $this->dateInscription = $dateInscription;
+        $this->dateAttribution = $dateAttribution;
+        $this->codePartage = $codePartage;
+        $this->revelationVue = $revelationVue;
     }
 
     public function getId(): ?int {
@@ -48,7 +60,23 @@ class User {
         return $this->hihiId;
     }
 
+    public function getDateInscription(): ?string {
+        return $this->dateInscription;
+    }
+
+    public function getDateAttribution(): ?string {
+        return $this->dateAttribution;
+    }
+
+    public function getCodePartage(): ?string {
+        return $this->codePartage;
+    }
+
     public function hasTakenTest(): bool {
         return $this->hihiId !== null;
+    }
+
+    public function hasSeenRevelation(): bool {
+        return $this->revelationVue;
     }
 }

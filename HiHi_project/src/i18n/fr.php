@@ -69,4 +69,9 @@ return [
 
     'tie_title' => 'Plusieurs HiHi semblent attirées par vous…',
     'tie_hint'  => 'Choisissez le chiffre qui vous parle le plus.',
+
+    'revelation_title'   => 'Révélation',
+    'revelation_label'   => 'Ma HiHi',
+    'revelation_welcome' => 'Bienvenue dans ta nouvelle sororité',
+    'revelation_button'  => 'Découvre ta HiHi',
 ];
