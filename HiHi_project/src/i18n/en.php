@@ -68,4 +68,9 @@ return [
 
     'tie_title' => 'Several HiHi seem drawn to you…',
     'tie_hint'  => 'Choose the number that speaks to you the most.',
+
+    'revelation_title'   => 'Revelation',
+    'revelation_label'   => 'My HiHi',
+    'revelation_welcome' => 'Welcome to your new sisterhood',
+    'revelation_button'  => 'Discover your HiHi',
 ];

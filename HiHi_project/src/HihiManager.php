@@ -59,4 +59,31 @@ class HihiManager {
 
         return $numbers;
     }
+    public function findById(int $id, string $language): ?array {
+        $sql = "SELECT * FROM hihi WHERE id_hihi = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+
+        $data = $stmt->fetch();
+
+        if (!$data) {
+            return null;
+        }
+
+        $suffix = $language === 'en' ? '_en' : '';
+
+        return [
+            'id'          => (int) $data['id_hihi'],
+            'nom'         => $data['nom'],
+            'image'       => $data['image'],
+            'carte'       => $data['carte'],
+            'chiffre'     => (int) $data['chiffre'],
+            'description' => $data['description' . $suffix] ?? $data['description'],
+            'mythologie'  => $data['mythologie' . $suffix] ?? $data['mythologie'],
+            'traits'      => $data['traits' . $suffix] ?? $data['traits'],
+            'symbolique'  => $data['symbolique' . $suffix] ?? $data['symbolique'],
+        ];
+    }
 }

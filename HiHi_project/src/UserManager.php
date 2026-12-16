@@ -8,6 +8,22 @@ class UserManager {
         $this->pdo = $database->connect();
     }
 
+    // Transforme une ligne de la table utilisateur en objet User
+    private function createUser(array $data): User {
+        return new User(
+            $data['pseudo'],
+            $data['email'],
+            $data['mot_de_passe'],
+            $data['id_utilisateur'],
+            $data['id_role'],
+            $data['id_hihi'],
+            $data['date_inscription'],
+            $data['date_attribution'],
+            $data['code_partage'],
+            (bool) $data['revelation_vue']
+        );
+    }
+
     public function add(User $user): int {
         $sql = "INSERT INTO utilisateur (
             pseudo,
@@ -43,14 +59,7 @@ class UserManager {
             return null;
         }
 
-        return new User(
-            $data['pseudo'],
-            $data['email'],
-            $data['mot_de_passe'],
-            $data['id_utilisateur'],
-            $data['id_role'],
-            $data['id_hihi']
-        );
+        return $this->createUser($data);
     }
 
     public function findById(int $id): ?User {
@@ -66,14 +75,7 @@ class UserManager {
             return null;
         }
 
-        return new User(
-            $data['pseudo'],
-            $data['email'],
-            $data['mot_de_passe'],
-            $data['id_utilisateur'],
-            $data['id_role'],
-            $data['id_hihi']
-        );
+        return $this->createUser($data);
     }
 
     public function saveHihi(int $userId, int $hihiId): void {
@@ -112,14 +114,7 @@ class UserManager {
         $users = [];
 
         while ($data = $stmt->fetch()) {
-            $users[] = new User(
-                $data['pseudo'],
-                $data['email'],
-                $data['mot_de_passe'],
-                $data['id_utilisateur'],
-                $data['id_role'],
-                $data['id_hihi']
-            );
+            $users[] = $this->createUser($data);
         }
 
         return $users;
