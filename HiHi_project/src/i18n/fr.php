@@ -74,4 +74,12 @@ return [
     'revelation_label'   => 'Ma HiHi',
     'revelation_welcome' => 'Bienvenue dans ta nouvelle sororité',
     'revelation_button'  => 'Découvre ta HiHi',
+
+    'dashboard_title'         => 'Ma HiHi',
+    'dashboard_member_since'  => 'Membre de la sororité depuis le',
+    'dashboard_description'   => 'Qui est-elle ?',
+    'dashboard_mythology'     => 'Sa mythologie',
+    'dashboard_specificities' => 'Ses spécificités',
+    'dashboard_card'          => 'Ta carte',
+    'dashboard_download'      => 'Télécharger ma carte',
 ];
