@@ -81,4 +81,19 @@ return [
     'dashboard_specificities' => 'Her specificities',
     'dashboard_card'          => 'Your card',
     'dashboard_download'      => 'Download my card',
+
+    'rank_initiee'   => 'Initiate',
+    'rank_eveillee'  => 'Awakened',
+    'rank_ancienne'  => 'Elder',
+    'rank_gardienne' => 'Guardian',
+
+    'sorority_title'  => 'Your sisters',
+    'sorority_pseudo' => 'Username',
+    'sorority_since'  => 'Member since',
+    'sorority_rank'   => 'Rank',
+    'sorority_you'    => '(you)',
+    'rank_initiee'    => 'Initiate',
+    'rank_eveillee'   => 'Awakened',
+    'rank_ancienne'   => 'Elder',
+    'rank_gardienne'  => 'Guardian',
 ];

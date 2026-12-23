@@ -119,4 +119,35 @@ class UserManager {
 
         return $users;
     }
+
+    public function findByHihi(int $hihiId, int $limit, int $offset): array {
+        $sql = "SELECT * FROM utilisateur
+                WHERE id_hihi = :hihi_id
+                ORDER BY date_attribution ASC
+                LIMIT :limit OFFSET :offset";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':hihi_id', $hihiId, PDO::PARAM_INT);
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $users = [];
+
+        while ($data = $stmt->fetch()) {
+            $users[] = $this->createUser($data);
+        }
+
+        return $users;
+    }
+
+    public function countByHihi(int $hihiId): int {
+        $sql = "SELECT COUNT(*) FROM utilisateur WHERE id_hihi = :hihi_id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':hihi_id', $hihiId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return (int) $stmt->fetchColumn();
+    }
 }
