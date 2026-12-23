@@ -3,13 +3,13 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: mariadb:3306
--- Generation Time: Dec 16, 2026 at 07:17 AM
+-- Generation Time: Dec 23, 2026 at 07:08 AM
 -- Server version: 12.3.3-MariaDB-ubu2404
 -- PHP Version: 8.3.26
 
+SET FOREIGN_KEY_CHECKS=0;
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
-SET FOREIGN_KEY_CHECKS = 0;
 SET time_zone = "+00:00";
 
 
@@ -151,8 +151,8 @@ CREATE TABLE `hihi` (
   `mythologie_en` text DEFAULT NULL,
   `traits` text DEFAULT NULL,
   `traits_en` text DEFAULT NULL,
-  `symbolique` text DEFAULT NULL,
-  `symbolique_en` text DEFAULT NULL,
+  `specificites` text DEFAULT NULL,
+  `specificites_en` text DEFAULT NULL,
   `image` varchar(255) NOT NULL,
   `carte` varchar(255) DEFAULT NULL,
   `chiffre` tinyint(4) NOT NULL DEFAULT 0
@@ -162,11 +162,11 @@ CREATE TABLE `hihi` (
 -- Dumping data for table `hihi`
 --
 
-INSERT INTO `hihi` (`id_hihi`, `nom`, `description`, `description_en`, `mythologie`, `mythologie_en`, `traits`, `traits_en`, `symbolique`, `symbolique_en`, `image`, `carte`, `chiffre`) VALUES
-(1, 'Ulvoë', 'Description provisoire.', 'Provisional description.', NULL, NULL, 'Sagesse', 'Wisdom', NULL, NULL, 'img/hihi/ulvoe.png', 'img/cartes/ulvoe.png', 4),
-(2, 'Ménaë', 'Description provisoire.', 'Provisional description.', NULL, NULL, 'Altruisme', 'Altruism', NULL, NULL, 'img/hihi/menae.png', 'img/cartes/menae.png', 2),
-(3, 'Pizkë', 'Description provisoire.', 'Provisional description.', NULL, NULL, 'Espièglerie', 'Mischief', NULL, NULL, 'img/hihi/pizke.png', 'img/cartes/pizke.png', 3),
-(4, 'Varrhë', 'Description provisoire.', 'Provisional description.', NULL, NULL, 'Passion', 'Passion', NULL, NULL, 'img/hihi/varrhe.png', 'img/cartes/varrhe.png', 1);
+INSERT INTO `hihi` (`id_hihi`, `nom`, `description`, `description_en`, `mythologie`, `mythologie_en`, `traits`, `traits_en`, `specificites`, `specificites_en`, `image`, `carte`, `chiffre`) VALUES
+(1, 'Ulvoë', 'Ulvoë choisit celles et ceux qui observent avant de parler. Leur lucidité va droit à l\'essentiel, leur résilience les relève après chaque tempête. On vient leur demander conseil. Ces personnes gardent parfois leurs distances, et leur calme peut passer pour de la froideur.', 'Ulvoë chooses those who watch before they speak. Their clear-sightedness goes straight to the point, and their resilience lifts them up after every storm. People come to them for advice. They sometimes keep their distance, and their calm can be mistaken for coldness.', 'Ulvoë est le premier regard. Née de la tête de MOTHER, elle ouvrit les yeux sur trois sœurs déjà occupées à vivre. Elle les observa longtemps avant de parler. Des quatre, elle est celle qui se souvient le mieux de MOTHER, et elle a appris à porter ce souvenir sans plier.\r\n\r\nElle est la plus jeune, et c\'est elle que l\'on consulte. Avec Ménaë, elle partage les silences. De Pizkë, elle devine chaque farce et se laisse parfois prendre, par tendresse. Varrhë l\'épuise et l\'émerveille : Ulvoë sait où mènent les chemins, mais sans son aînée, elle n\'en aurait pris aucun.', 'Ulvoë is the first gaze. Born from the head of MOTHER, she opened her eyes on three sisters already busy living. She watched them for a long time before she spoke. Of the four, she is the one who remembers MOTHER best, and she has learned to carry that memory without bending.\r\n\r\nShe is the youngest, and the one they all turn to for advice. With Ménaë, she shares the silences. She sees every one of Pizkë\'s pranks coming, and sometimes lets herself be caught, out of tenderness. Varrhë exhausts her and fills her with wonder: Ulvoë knows where the paths lead, but without her eldest sister, she would never have taken a single one.', 'Sagesse', 'Wisdom', 'Lucidité, Résilience', 'Clear-sightedness, Resilience', 'img/hihi/ulvoe.png', 'img/cartes/ulvoe.png', 4),
+(2, 'Ménaë', 'Ménaë choisit celles et ceux auprès de qui l\'on se sent accueilli. Leur tolérance laisse à chacun le droit d\'être soi, leur générosité se passe de remerciements. Ces personnes devinent vite les besoins des autres et oublient souvent de parler des leurs.', 'Ménaë chooses those who make others feel welcome. Their tolerance lets everyone be themselves, and their generosity asks for no thanks. They are quick to sense what others need, and often forget to mention their own needs.', 'Ménaë est la première main tendue. Née du flanc et du bras gauches de MOTHER, du côté du cœur, elle vit Varrhë courir seule et l\'appela. Ce fut la première fois que quelqu\'un attendit quelqu\'un.\r\n\r\nDepuis, elle garde une place pour chacune et accueille ses sœurs comme elles sont. Pizkë lui chipe tout ce qu\'elle possède, et Ménaë fait semblant de ne rien voir. En échange, Pizkë lui apprend à rire et à recevoir. Mais à force de donner, Ménaë s\'oublie. Ulvoë est la seule à le remarquer. Elle s\'assied alors près d\'elle, sans un mot, et veille à son tour.', 'Ménaë is the first outstretched hand. Born from the left side and left arm of MOTHER, close to the heart, she saw Varrhë running alone and called out to her. It was the first time anyone had ever waited for someone.\r\n\r\nEver since, she has kept a place for each of her sisters and welcomed them as they are. Pizkë pilfers everything she owns, and Ménaë pretends not to notice. In return, Pizkë teaches her to laugh and to receive. But Ménaë gives so much that she forgets herself. Only Ulvoë notices. She sits down beside her, without a word, and keeps watch in her turn.', 'Altruisme', 'Altruism', 'Tolérance, Générosité', 'Tolerance, Generosity', 'img/hihi/menae.png', 'img/cartes/menae.png', 2),
+(3, 'Pizkë', 'Pizkë choisit celles et ceux qui trouvent un jeu là où les autres voient un problème. Leur vivacité réveille une pièce entière, leur ingéniosité trouve toujours un passage. Ces personnes aiment surprendre et cachent parfois derrière une blague ce qui les touche vraiment.', 'Pizkë chooses those who find a game where others see a problem. Their liveliness wakes up a whole room, and their ingenuity always finds a way through. They love to surprise, and sometimes hide what truly moves them behind a joke.', 'Pizkë est le premier éclat de rire. Née du flanc et du bras droits de MOTHER, elle trouva deux sœurs bien sérieuses et un monde encore sans jeux. Elle inventa le premier avec un caillou, puis changea les règles dès que Varrhë se mit à gagner.\r\n\r\nVarrhë est sa complice de toujours : aucune bêtise ne naît sans elles deux. Ménaë est sa cible préférée, parce qu\'elle pardonne avant même la fin de la farce. Reste Ulvoë, que rien ne surprend. Pizkë s\'est juré de la faire rire un jour. Elle y est déjà parvenue, mais Ulvoë refuse de l\'admettre.', 'Pizkë is the first burst of laughter. Born from the right side and right arm of MOTHER, she found two very serious sisters and a world still without games. She invented the first one with a pebble, then changed the rules as soon as Varrhë started winning.\r\n\r\nVarrhë has always been her partner in crime: no mischief is ever made without the two of them. Ménaë is her favourite target, because she forgives before the prank is even over. That leaves Ulvoë, whom nothing surprises. Pizkë has sworn to make her laugh one day. She has already managed it, but Ulvoë refuses to admit it.', 'Espièglerie', 'Mischief', 'Vivacité, Ingéniosité', 'Liveliness, Ingenuity', 'img/hihi/pizke.png', 'img/cartes/pizke.png', 3),
+(4, 'Varrhë', 'Varrhë choisit celles et ceux qui se lancent avant d\'avoir toutes les réponses. Leur audace ouvre des portes, leur spontanéité entraîne les autres à leur suite. Ces personnes vivent tout intensément, les joies comme les colères, et ont parfois du mal à ralentir.', 'Varrhë chooses those who leap before they have all the answers. Their boldness opens doors, and their spontaneity sweeps others along. They live everything intensely, joy and anger alike, and sometimes find it hard to slow down.', 'Varrhë est le premier élan de vie. Née du bas du corps de MOTHER, elle reçut ses jambes, et s\'en servit aussitôt. Le monde n\'avait encore ni chemin ni sœur à lui offrir. Elle se mit à courir quand même, et les chemins apparurent derrière elle.\r\n\r\nDe ses sœurs, Pizkë est celle qui lui ressemble le plus : l\'une a l\'idée, l\'autre est déjà partie. Ménaë la suit de loin et soigne ses genoux écorchés. Avec Ulvoë, tout est plus orageux. Varrhë la trouve trop lente, Ulvoë la trouve trop brûlante. Pourtant, avant chaque grand saut, c\'est toujours elle que Varrhë cherche du regard.', 'Varrhë is the first spark of life. Born from the lower body of MOTHER, she was given her legs, and used them at once. The world had no path to offer her yet, and no sister. She ran anyway, and the paths appeared behind her.\r\n\r\nOf all her sisters, Pizkë is the most like her: one has the idea, the other is already gone. Ménaë follows at a distance and tends to her scraped knees. With Ulvoë, things are stormier. Varrhë finds her too slow, Ulvoë finds her too fiery. Yet before every great leap, it is always Ulvoë that Varrhë looks for.', 'Passion', 'Passion', 'Audace, Spontanéité', 'Boldness, Spontaneity', 'img/hihi/varrhe.png', 'img/cartes/varrhe.png', 1);
 
 -- --------------------------------------------------------
 
@@ -316,45 +316,24 @@ ALTER TABLE `utilisateur`
 -- AUTO_INCREMENT for dumped tables
 --
 
---
--- AUTO_INCREMENT for table `calcul`
---
 ALTER TABLE `calcul`
   MODIFY `id_calcul` int(11) NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `choix`
---
 ALTER TABLE `choix`
   MODIFY `id_choix` int(11) NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `hihi`
---
 ALTER TABLE `hihi`
   MODIFY `id_hihi` int(11) NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `question`
---
 ALTER TABLE `question`
   MODIFY `id_question` int(11) NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `reponse`
---
 ALTER TABLE `reponse`
   MODIFY `id_reponse` int(11) NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `role`
---
 ALTER TABLE `role`
   MODIFY `id_role` int(11) NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `utilisateur`
---
 ALTER TABLE `utilisateur`
   MODIFY `id_utilisateur` int(11) NOT NULL AUTO_INCREMENT;
 
@@ -362,34 +341,22 @@ ALTER TABLE `utilisateur`
 -- Constraints for dumped tables
 --
 
---
--- Constraints for table `calcul`
---
 ALTER TABLE `calcul`
   ADD FOREIGN KEY (`id_hihi`) REFERENCES `hihi` (`id_hihi`) ON DELETE CASCADE,
   ADD FOREIGN KEY (`id_choix`) REFERENCES `choix` (`id_choix`) ON DELETE CASCADE;
 
---
--- Constraints for table `choix`
---
 ALTER TABLE `choix`
   ADD FOREIGN KEY (`id_question`) REFERENCES `question` (`id_question`) ON DELETE CASCADE;
 
---
--- Constraints for table `reponse`
---
 ALTER TABLE `reponse`
   ADD FOREIGN KEY (`id_utilisateur`) REFERENCES `utilisateur` (`id_utilisateur`) ON DELETE CASCADE,
   ADD FOREIGN KEY (`id_choix`) REFERENCES `choix` (`id_choix`) ON DELETE CASCADE;
 
---
--- Constraints for table `utilisateur`
---
 ALTER TABLE `utilisateur`
   ADD FOREIGN KEY (`id_role`) REFERENCES `role` (`id_role`),
   ADD FOREIGN KEY (`id_hihi`) REFERENCES `hihi` (`id_hihi`) ON DELETE SET NULL;
 
-SET FOREIGN_KEY_CHECKS = 1;
+SET FOREIGN_KEY_CHECKS=1;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

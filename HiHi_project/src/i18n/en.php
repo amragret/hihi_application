@@ -73,4 +73,12 @@ return [
     'revelation_label'   => 'My HiHi',
     'revelation_welcome' => 'Welcome to your new sisterhood',
     'revelation_button'  => 'Discover your HiHi',
+
+    'dashboard_title'         => 'My HiHi',
+    'dashboard_member_since'  => 'Member of the sisterhood since',
+    'dashboard_description'   => 'Who is she?',
+    'dashboard_mythology'     => 'Her mythology',
+    'dashboard_specificities' => 'Her specificities',
+    'dashboard_card'          => 'Your card',
+    'dashboard_download'      => 'Download my card',
 ];
