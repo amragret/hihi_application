@@ -82,4 +82,19 @@ return [
     'dashboard_specificities' => 'Ses spécificités',
     'dashboard_card'          => 'Ta carte',
     'dashboard_download'      => 'Télécharger ma carte',
+
+    'rank_initiee'   => 'Initiée',
+    'rank_eveillee'  => 'Éveillée',
+    'rank_ancienne'  => 'Ancienne',
+    'rank_gardienne' => 'Gardienne',
+
+    'sorority_title'  => 'Tes sœurs',
+    'sorority_pseudo' => 'Pseudo',
+    'sorority_since'  => 'Membre depuis',
+    'sorority_rank'   => 'Rang',
+    'sorority_you'    => '(toi)',
+    'rank_initiee'    => 'Initiée',
+    'rank_eveillee'   => 'Éveillée',
+    'rank_ancienne'   => 'Ancienne',
+    'rank_gardienne'  => 'Gardienne',
 ];

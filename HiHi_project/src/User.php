@@ -79,4 +79,23 @@ class User {
     public function hasSeenRevelation(): bool {
         return $this->revelationVue;
     }
+
+    public function getRang(): string {
+        $attribution = new DateTime($this->dateAttribution);
+        $days = $attribution->diff(new DateTime())->days;
+
+        if ($days < 30) {
+            return 'initiee';
+        }
+
+        if ($days < 90) {
+            return 'eveillee';
+        }
+
+        if ($days < 365) {
+            return 'ancienne';
+        }
+
+        return 'gardienne';
+    }
 }
