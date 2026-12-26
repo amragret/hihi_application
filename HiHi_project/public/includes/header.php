@@ -2,6 +2,15 @@
 
 /** @var array $t */
 /** @var string $language */
+
+// Utilisatrice connectée, pour adapter le menu.
+// Si la page l'a déjà chargée ($currentUser), on la réutilise ;
+// sinon (index, login…), on la charge ici.
+$navUser = null;
+
+if (isLoggedIn()) {
+    $navUser = $currentUser ?? (new UserManager())->findById($_SESSION['user_id']);
+}
 ?>
 
 <!DOCTYPE html>
@@ -17,15 +26,28 @@
     <header>
         <a href="index.php">HiHi</a>
         <nav>
-            <?php if (isset($_SESSION['user_id'])) { ?>
-                <a href="result.php"><?= $t['nav_my_hihi'] ?></a>
+            <?php if ($navUser !== null) { ?>
+
+                <?php if ($navUser->hasTakenTest()) { ?>
+                    <a href="dashboard.php"><?= $t['nav_my_hihi'] ?></a>
+                    <a href="sororite.php"><?= $t['nav_sorority'] ?></a>
+                <?php } else { ?>
+                    <a href="test.php"><?= $t['nav_test'] ?></a>
+                <?php } ?>
+
+                <a href="profil.php"><?= $t['nav_profile'] ?></a>
+
                 <?php if (isAdmin()) { ?>
                     <a href="admin.php"><?= $t['nav_admin'] ?></a>
                 <?php } ?>
+
                 <a href="logout.php"><?= $t['nav_logout'] ?></a>
+
             <?php } else { ?>
+
                 <a href="login.php"><?= $t['nav_login'] ?></a>
                 <a href="signup.php"><?= $t['nav_signup'] ?></a>
+
             <?php } ?>
         </nav>
 

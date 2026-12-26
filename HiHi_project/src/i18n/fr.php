@@ -97,4 +97,8 @@ return [
     'rank_eveillee'   => 'Éveillée',
     'rank_ancienne'   => 'Ancienne',
     'rank_gardienne'  => 'Gardienne',
+
+    'nav_sorority' => 'Ma Sororité',
+    'nav_test'     => 'Faire le test',
+    'nav_profile'  => 'Mon profil',
 ];

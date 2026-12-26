@@ -96,4 +96,8 @@ return [
     'rank_eveillee'   => 'Awakened',
     'rank_ancienne'   => 'Elder',
     'rank_gardienne'  => 'Guardian',
+
+    'nav_sorority' => 'My Sisterhood',
+    'nav_test'     => 'Take the test',
+    'nav_profile'  => 'My profile',
 ];
