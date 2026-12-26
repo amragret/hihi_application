@@ -150,4 +150,51 @@ class UserManager {
 
         return (int) $stmt->fetchColumn();
     }
+
+    public function findByPseudo(string $pseudo): ?User {
+        $sql = "SELECT * FROM utilisateur WHERE pseudo = :pseudo";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':pseudo', $pseudo);
+        $stmt->execute();
+
+        $data = $stmt->fetch();
+
+        if (!$data) {
+            return null;
+        }
+
+        return $this->createUser($data);
+    }
+
+    public function updateInfos(int $userId, string $pseudo, string $email): void {
+        $sql = "UPDATE utilisateur
+                SET pseudo = :pseudo, email = :email
+                WHERE id_utilisateur = :user_id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':pseudo', $pseudo);
+        $stmt->bindValue(':email', $email);
+        $stmt->bindValue(':user_id', $userId);
+        $stmt->execute();
+    }
+
+    public function updatePassword(int $userId, string $passwordHash): void {
+        $sql = "UPDATE utilisateur
+                SET mot_de_passe = :password
+                WHERE id_utilisateur = :user_id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':password', $passwordHash);
+        $stmt->bindValue(':user_id', $userId);
+        $stmt->execute();
+    }
+
+    public function delete(int $userId): void {
+        $sql = "DELETE FROM utilisateur WHERE id_utilisateur = :user_id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':user_id', $userId);
+        $stmt->execute();
+    }
 }
