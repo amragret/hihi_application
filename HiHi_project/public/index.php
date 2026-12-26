@@ -4,6 +4,11 @@ require_once __DIR__ . '/../src/auth.php';
 require_once __DIR__ . '/../src/i18n/i18n.php';
 /** @var array $t */
 
+if (isLoggedIn()) {
+    header('Location: dashboard.php');
+    exit();
+}
+
 $title = $t['home_title'];
 require 'includes/header.php';
 ?>
