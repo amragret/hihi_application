@@ -26,7 +26,9 @@ return [
     'error_pseudo_length' => 'Your username must be between 2 and 50 characters long.',
     'error_email_invalid' => 'A valid email is required.',
     'error_password_length' => 'Your password must be at least 8 characters long.',
+    'confirm_password' => 'Confirm your password.',
     'error_already_used' => 'This username or email is already in use.',
+    'error_password_match' => 'The two passowrds do not match.',
     'error_database' => 'Database error: ',
     'error_generic' => 'An error occurred.',
 

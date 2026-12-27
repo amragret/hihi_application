@@ -26,7 +26,9 @@ return [
     'error_pseudo_length' => 'Le pseudo doit contenir entre 2 et 50 caractères.',
     'error_email_invalid' => 'Un e-mail valide est requis.',
     'error_password_length' => 'Le mot de passe doit contenir au moins 8 caractères.',
+    'confirm_password' => 'Confirmez votre mot de passe.',
     'error_already_used' => 'Ce pseudo ou cet e-mail est déjà utilisé.',
+    'error_password_match' => 'Les deux mots de passe ne correspondent pas.',
     'error_database' => 'Erreur lors de l\'interaction avec la base de données : ',
     'error_generic' => 'Une erreur est survenue.',
 

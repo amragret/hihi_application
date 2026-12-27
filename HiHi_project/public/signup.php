@@ -12,6 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $pseudo = $_POST["pseudo"];
     $email = $_POST["email"];
     $password = $_POST["password"];
+    $confirmPassword = $_POST["confirm_password"];
 
 
     if (empty($pseudo) || strlen($pseudo) < 2 || strlen($pseudo) > 50) {
@@ -24,6 +25,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (empty($password) || strlen($password) < 8) {
         $errors[] = $t['error_password_length'];
+    }
+
+    if ($password !== $confirmPassword) {
+        $errors[] = $t['error_password_match'];
     }
 
 
@@ -81,6 +86,9 @@ require 'includes/header.php';
 
     <label for="password"><?= $t['label_password'] ?></label>
     <input type="password" id="password" name="password" required minlength="8">
+
+    <label for="confirm_password"><?= $t['confirm_password'] ?></label>
+    <input type="password" id="confirm_password" name="confirm_password" required minlength="8">
 
     <button type="submit"><?= $t['signup_button'] ?></button>
 </form>
