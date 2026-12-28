@@ -197,4 +197,20 @@ class UserManager {
         $stmt->bindValue(':user_id', $userId);
         $stmt->execute();
     }
+
+    public function findByCodePartage(string $code): ?User {
+        $sql = "SELECT * FROM utilisateur WHERE code_partage = :code";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':code', $code);
+        $stmt->execute();
+
+        $data = $stmt->fetch();
+
+        if (!$data) {
+            return null;
+        }
+
+        return $this->createUser($data);
+    }
 }

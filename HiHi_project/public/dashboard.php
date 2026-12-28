@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/autoloader.php';
 require_once __DIR__ . '/../src/auth.php';
+require_once __DIR__ . '/../src/url.php';
 requireLogin();
 
 require_once __DIR__ . '/../src/i18n/i18n.php';
@@ -33,6 +34,8 @@ $hihi = $hihiManager->findById($currentUser->getHihiId(), $language);
 
 // Date d'entrée dans la sororité, au format suisse
 $memberSince = date('d.m.Y', strtotime($currentUser->getDateAttribution()));
+
+$shareUrl = siteUrl() . '/partage.php?code=' . urlencode($currentUser->getCodePartage());
 
 $title = $t['dashboard_title'];
 require 'includes/header.php';
@@ -87,6 +90,10 @@ require 'includes/header.php';
         <a href="<?= htmlspecialchars($hihi['carte']) ?>" download class="button">
             <?= $t['dashboard_download'] ?>
         </a>
+        <label for="share_url"><?= $t['dashboard_share_label'] ?></label>
+        <input type="text" id="share_url" value="<?= htmlspecialchars($shareUrl) ?>" readonly>
+
+        <a href="<?= htmlspecialchars($shareUrl) ?>" target="_blank"><?= $t['dashboard_share_preview'] ?></a>
     </section>
 <?php } ?>
 

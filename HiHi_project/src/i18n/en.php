@@ -123,4 +123,12 @@ return [
     'profile_error_email_taken'    => 'This email address is already in use.',
     'profile_error_old_password'   => 'Your current password is incorrect.',
     'profile_error_password_match' => 'The two new passwords do not match.',
+
+    'share_headline'          => '%s joined the sisterhood of %s',
+    'share_og_description'    => 'Find out which HiHi lives in you.',
+    'share_cta'               => 'Discover your HiHi',
+    'share_not_found_title'   => 'Card not found',
+    'share_not_found_text'    => 'This share link does not exist or is no longer valid.',
+    'dashboard_share_label'   => 'Your share link',
+    'dashboard_share_preview' => 'See my share page',
 ];
