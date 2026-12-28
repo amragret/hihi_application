@@ -20,6 +20,9 @@ if (isLoggedIn()) {
     <meta charset="UTF-8">
     <title><?= $title ?? 'HiHi' ?> · HiHi</title>
     <link rel="stylesheet" href="css/style.css">
+    <?php foreach ($ogTags ?? [] as $property => $content) { ?>
+        <meta property="<?= $property ?>" content="<?= htmlspecialchars($content) ?>">
+    <?php } ?>
 </head>
 
 <body>

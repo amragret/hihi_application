@@ -124,4 +124,12 @@ return [
     'profile_error_email_taken'    => 'Cette adresse email est déjà utilisée.',
     'profile_error_old_password'   => 'Le mot de passe actuel est incorrect.',
     'profile_error_password_match' => 'Les deux nouveaux mots de passe ne correspondent pas.',
+
+    'share_headline'          => '%s a rejoint la sororité de %s',
+    'share_og_description'    => 'Découvre quelle HiHi vit en toi.',
+    'share_cta'               => 'Découvre ta HiHi',
+    'share_not_found_title'   => 'Carte introuvable',
+    'share_not_found_text'    => 'Ce lien de partage n\'existe pas ou n\'est plus valide.',
+    'dashboard_share_label'   => 'Ton lien de partage',
+    'dashboard_share_preview' => 'Voir ma page de partage',
 ];
