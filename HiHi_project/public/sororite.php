@@ -26,23 +26,31 @@ if (!$currentUser->hasSeenRevelation()) {
     exit();
 }
 
-// Pagination
-$perPage = 10;
-$totalSisters = $userManager->countByHihi($currentUser->getHihiId());
-$totalPages = max(1, (int) ceil($totalSisters / $perPage));
+$heureFelee = HeureFelee::isActive();
 
-$page = (int) ($_GET['page'] ?? 1);
+$sisters = [];
+$page = 1;
+$totalPages = 1;
 
-if ($page < 1) {
-    $page = 1;
+// Pendant l'Heure Fêlée, on ne charge pas les sœurs
+if (!$heureFelee) {
+    $perPage = 10;
+    $totalSisters = $userManager->countByHihi($currentUser->getHihiId());
+    $totalPages = max(1, (int) ceil($totalSisters / $perPage));
+
+    $page = (int) ($_GET['page'] ?? 1);
+
+    if ($page < 1) {
+        $page = 1;
+    }
+
+    if ($page > $totalPages) {
+        $page = $totalPages;
+    }
+
+    $offset = ($page - 1) * $perPage;
+    $sisters = $userManager->findByHihi($currentUser->getHihiId(), $perPage, $offset);
 }
-
-if ($page > $totalPages) {
-    $page = $totalPages;
-}
-
-$offset = ($page - 1) * $perPage;
-$sisters = $userManager->findByHihi($currentUser->getHihiId(), $perPage, $offset);
 
 $title = $t['sorority_title'];
 require 'includes/header.php';
@@ -50,40 +58,48 @@ require 'includes/header.php';
 
 <h1><?= $t['sorority_title'] ?></h1>
 
-<table class="sorority">
-    <thead>
-        <tr>
-            <th><?= $t['sorority_pseudo'] ?></th>
-            <th><?= $t['sorority_since'] ?></th>
-            <th><?= $t['sorority_rank'] ?></th>
-        </tr>
-    </thead>
-    <tbody>
-        <?php foreach ($sisters as $sister) { ?>
+<?php if ($heureFelee) { ?>
+
+    <p class="message-heure-felee"><?= $t['cracked_sorority_closed'] ?></p>
+
+<?php } else { ?>
+
+    <table class="sorority">
+        <thead>
             <tr>
-                <td>
-                    <?= htmlspecialchars($sister->getPseudo()) ?>
-                    <?php if ($sister->getId() === $currentUser->getId()) { ?>
-                        <?= $t['sorority_you'] ?>
-                    <?php } ?>
-                </td>
-                <td><?= date('d.m.Y', strtotime($sister->getDateAttribution())) ?></td>
-                <td><?= $t['rank_' . $sister->getRang()] ?></td>
+                <th><?= $t['sorority_pseudo'] ?></th>
+                <th><?= $t['sorority_since'] ?></th>
+                <th><?= $t['sorority_rank'] ?></th>
             </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($sisters as $sister) { ?>
+                <tr>
+                    <td>
+                        <?= htmlspecialchars($sister->getPseudo()) ?>
+                        <?php if ($sister->getId() === $currentUser->getId()) { ?>
+                            <?= $t['sorority_you'] ?>
+                        <?php } ?>
+                    </td>
+                    <td><?= date('d.m.Y', strtotime($sister->getDateAttribution())) ?></td>
+                    <td><?= $t['rank_' . $sister->getRang()] ?></td>
+                </tr>
+            <?php } ?>
+        </tbody>
+    </table>
+
+    <nav class="pagination">
+        <?php if ($page > 1) { ?>
+            <a href="sororite.php?page=<?= $page - 1 ?>" class="button">&laquo;</a>
         <?php } ?>
-    </tbody>
-</table>
 
-<nav class="pagination">
-    <?php if ($page > 1) { ?>
-        <a href="sororite.php?page=<?= $page - 1 ?>" class="button">&laquo;</a>
-    <?php } ?>
+        <span><?= $page ?> / <?= $totalPages ?></span>
 
-    <span><?= $page ?> / <?= $totalPages ?></span>
+        <?php if ($page < $totalPages) { ?>
+            <a href="sororite.php?page=<?= $page + 1 ?>" class="button">&raquo;</a>
+        <?php } ?>
+    </nav>
 
-    <?php if ($page < $totalPages) { ?>
-        <a href="sororite.php?page=<?= $page + 1 ?>" class="button">&raquo;</a>
-    <?php } ?>
-</nav>
+<?php } ?>
 
 <?php require 'includes/footer.php'; ?>

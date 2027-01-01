@@ -131,4 +131,7 @@ return [
     'share_not_found_text'    => 'This share link does not exist or is no longer valid.',
     'dashboard_share_label'   => 'Your share link',
     'dashboard_share_preview' => 'See my share page',
+
+    'cracked_sorority_closed'  => 'Your HiHi is suffering. During the Cracked Hour, the bond that unites you with your sisters breaks, and you can no longer see them. It will return when the light does.',
+    'cracked_sanctuary_closed' => 'The moons have veiled themselves. Your HiHi is suffering, and the sanctuary stays closed for as long as the Cracked Hour lasts. Come back when the light returns.',
 ];
