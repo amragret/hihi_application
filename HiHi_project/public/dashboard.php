@@ -32,6 +32,8 @@ if (!$currentUser->hasSeenRevelation()) {
 $hihiManager = new HihiManager();
 $hihi = $hihiManager->findById($currentUser->getHihiId(), $language);
 
+$heureFelee = HeureFelee::isActive();
+
 // Date d'entrée dans la sororité, au format suisse
 $memberSince = date('d.m.Y', strtotime($currentUser->getDateAttribution()));
 
@@ -41,60 +43,72 @@ $title = $t['dashboard_title'];
 require 'includes/header.php';
 ?>
 
-<h1><?= $t['dashboard_title'] ?></h1>
+<?php if ($heureFelee) { ?>
 
-<section class="dashboard-hihi">
-    <h2><?= htmlspecialchars($hihi['nom']) ?></h2>
+    <!-- Heure Fêlée : uniquement la description sombre -->
+    <section class="dashboard-sombre">
+        <p><?= nl2br(htmlspecialchars($hihi['description_sombre'] ?? '')) ?></p>
+    </section>
 
-    <?php if ($hihi['traits'] !== null) { ?>
-        <p class="hihi-trait"><?= htmlspecialchars($hihi['traits']) ?></p>
-    <?php } ?>
+<?php } else { ?>
 
-    <p><?= $t['dashboard_member_since'] ?> <?= $memberSince ?></p>
+    <h1><?= $t['dashboard_title'] ?></h1>
 
-    <img src="<?= htmlspecialchars($hihi['image']) ?>" alt="<?= htmlspecialchars($hihi['nom']) ?>">
+    <section class="dashboard-hihi">
+        <h2><?= htmlspecialchars($hihi['nom']) ?></h2>
 
-    <div class="dashboard-texts">
-        <article>
-            <h3><?= $t['dashboard_description'] ?></h3>
-            <p><?= nl2br(htmlspecialchars($hihi['description'])) ?></p>
-        </article>
-
-        <?php if ($hihi['mythologie'] !== null) { ?>
-            <article>
-                <h3><?= $t['dashboard_mythology'] ?></h3>
-                <p><?= nl2br(htmlspecialchars($hihi['mythologie'])) ?></p>
-            </article>
+        <?php if ($hihi['traits'] !== null) { ?>
+            <p class="hihi-trait"><?= htmlspecialchars($hihi['traits']) ?></p>
         <?php } ?>
-    </div>
 
-    <?php if ($hihi['specificites'] !== null) { ?>
-        <h3><?= $t['dashboard_specificities'] ?></h3>
+        <p><?= $t['dashboard_member_since'] ?> <?= $memberSince ?></p>
 
-        <div class="dashboard-specificities">
-            <?php foreach (explode(', ', $hihi['specificites']) as $specificite) { ?>
-                <div class="specificity">
-                    <p><?= htmlspecialchars($specificite) ?></p>
-                </div>
+        <img src="<?= htmlspecialchars($hihi['image']) ?>" alt="<?= htmlspecialchars($hihi['nom']) ?>">
+
+        <div class="dashboard-texts">
+            <article>
+                <h3><?= $t['dashboard_description'] ?></h3>
+                <p><?= nl2br(htmlspecialchars($hihi['description'])) ?></p>
+            </article>
+
+            <?php if ($hihi['mythologie'] !== null) { ?>
+                <article>
+                    <h3><?= $t['dashboard_mythology'] ?></h3>
+                    <p><?= nl2br(htmlspecialchars($hihi['mythologie'])) ?></p>
+                </article>
             <?php } ?>
         </div>
-    <?php } ?>
-</section>
 
-<?php if ($hihi['carte'] !== null) { ?>
-    <section class="dashboard-card">
-        <h2><?= $t['dashboard_card'] ?></h2>
+        <?php if ($hihi['specificites'] !== null) { ?>
+            <h3><?= $t['dashboard_specificities'] ?></h3>
 
-        <img src="<?= htmlspecialchars($hihi['carte']) ?>" alt="<?= $t['dashboard_card'] ?> <?= htmlspecialchars($hihi['nom']) ?>">
-
-        <a href="<?= htmlspecialchars($hihi['carte']) ?>" download class="button">
-            <?= $t['dashboard_download'] ?>
-        </a>
-        <label for="share_url"><?= $t['dashboard_share_label'] ?></label>
-        <input type="text" id="share_url" value="<?= htmlspecialchars($shareUrl) ?>" readonly>
-
-        <a href="<?= htmlspecialchars($shareUrl) ?>" target="_blank"><?= $t['dashboard_share_preview'] ?></a>
+            <div class="dashboard-specificities">
+                <?php foreach (explode(', ', $hihi['specificites']) as $specificite) { ?>
+                    <div class="specificity">
+                        <p><?= htmlspecialchars($specificite) ?></p>
+                    </div>
+                <?php } ?>
+            </div>
+        <?php } ?>
     </section>
+
+    <?php if ($hihi['carte'] !== null) { ?>
+        <section class="dashboard-card">
+            <h2><?= $t['dashboard_card'] ?></h2>
+
+            <img src="<?= htmlspecialchars($hihi['carte']) ?>" alt="<?= $t['dashboard_card'] ?> <?= htmlspecialchars($hihi['nom']) ?>">
+
+            <a href="<?= htmlspecialchars($hihi['carte']) ?>" download class="button">
+                <?= $t['dashboard_download'] ?>
+            </a>
+
+            <label for="share_url"><?= $t['dashboard_share_label'] ?></label>
+            <input type="text" id="share_url" value="<?= htmlspecialchars($shareUrl) ?>" readonly>
+
+            <a href="<?= htmlspecialchars($shareUrl) ?>" target="_blank"><?= $t['dashboard_share_preview'] ?></a>
+        </section>
+    <?php } ?>
+
 <?php } ?>
 
 <?php require 'includes/footer.php'; ?>

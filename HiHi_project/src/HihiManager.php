@@ -84,6 +84,7 @@ class HihiManager {
             'mythologie'  => $data['mythologie' . $suffix] ?? $data['mythologie'],
             'traits'      => $data['traits' . $suffix] ?? $data['traits'],
             'specificites' => $data['specificites' . $suffix] ?? $data['specificites'],
+            'description_sombre' => $data['description_sombre' . $suffix] ?? $data['description_sombre'],
         ];
     }
 }

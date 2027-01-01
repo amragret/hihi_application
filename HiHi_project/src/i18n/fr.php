@@ -132,4 +132,7 @@ return [
     'share_not_found_text'    => 'Ce lien de partage n\'existe pas ou n\'est plus valide.',
     'dashboard_share_label'   => 'Ton lien de partage',
     'dashboard_share_preview' => 'Voir ma page de partage',
+
+    'cracked_sorority_closed'  => 'Ta HiHi souffre. Pendant l\'Heure Fêlée, le lien qui t\'unit à tes sœurs se brise, et tu ne peux plus les voir. Il reviendra quand la lumière sera de retour.',
+    'cracked_sanctuary_closed' => 'Les lunes se sont voilées. Ta HiHi souffre, et le sanctuaire reste fermé tant que dure l\'Heure Fêlée. Reviens quand la lumière sera de retour.',
 ];

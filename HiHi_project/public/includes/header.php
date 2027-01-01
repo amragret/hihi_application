@@ -25,7 +25,7 @@ if (isLoggedIn()) {
     <?php } ?>
 </head>
 
-<body>
+<body class="<?= HeureFelee::isActive() ? 'heure-felee' : '' ?>">
     <header>
         <a href="index.php">HiHi</a>
         <nav>
